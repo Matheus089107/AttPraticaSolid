@@ -1,0 +1,22 @@
+# Desafio TechStore: Aplicando o SRP (Single Responsibility Principle)
+
+## 1. Contextualização
+A classe original `ProcessadorDePedido` era uma "God Class" (Classe Deus). Ela centralizava todas as regras de negócio, cálculos financeiros, acesso a banco de dados e envio de e-mails. Isso gerava um código frágil: mudar o provedor de e-mail poderia afetar acidentalmente a lógica de cálculo de impostos.
+
+## 2. O Problema (Violação do SRP)
+A classe possuía quatro responsabilidades distintas:
+1. **Validação:** Verificação de estoque.
+2. **Domínio:** Cálculo de frete e impostos.
+3. **Persistência:** Salvamento no banco de dados.
+4. **Integração:** Notificação por e-mail.
+
+## 3. A Solução
+O código foi refatorado em 4 classes especialistas e 1 classe orquestradora (`ServicoDePedido`), garantindo que cada componente tenha apenas **uma razão para mudar**.
+
+## 4. Por que essa separação é crucial para o E-commerce?
+No ecossistema de e-commerce, as regras mudam rapidamente. A separação é crucial por:
+
+* **Manutenibilidade:** Se a TechStore trocar o MySQL por um NoSQL (MongoDB), alteramos apenas o `PedidoRepository`. O resto do sistema nem saberá da mudança.
+* **Testabilidade:** Podemos testar a lógica de impostos na `CalculadoraFinanceira` de forma isolada, sem precisar de uma conexão real de banco ou internet.
+* **Agilidade:** Diferentes desenvolvedores podem trabalhar em partes diferentes (um no frete, outro no e-mail) sem causar conflitos no código.
+* **Segurança:** Reduz o risco de bugs de regressão (quando uma alteração nova quebra uma funcionalidade antiga que não tinha relação).
